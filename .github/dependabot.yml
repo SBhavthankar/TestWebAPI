@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions" # Updates your GitHub Action versions
+    directory: "/"
+    schedule:
+      interval: "daily"
+  - package-ecosystem: "npm" # Example: monitor npm packages
+    directory: "/"
+    schedule:
+      interval: "daily"
