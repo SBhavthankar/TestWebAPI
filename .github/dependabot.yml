@@ -1,10 +1,15 @@
+# .github/dependabot.yml
 version: 2
 updates:
-  - package-ecosystem: "github-actions" # Updates your GitHub Action versions
+  - package-ecosystem: nuget
     directory: "/"
     schedule:
-      interval: "daily"
-  - package-ecosystem: "npm" # Example: monitor npm packages
-    directory: "/"
-    schedule:
-      interval: "daily"
+      interval: weekly
+      day: monday
+      time: "09:00"
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
