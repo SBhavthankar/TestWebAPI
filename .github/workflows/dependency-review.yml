@@ -1,0 +1,27 @@
+# .github/workflows/dependency-review.yml
+name: Dependency Review
+on:
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+```
+
+This uses GitHub's built-in **Dependency Review Action** — free, zero secrets needed — and blocks any PR that introduces a NuGet package with a high or critical CVE. Place it at `.github/workflows/dependency-review.yml`.
+
+---
+
+## Where to Put the Files
+```
+your-repo/
+└── .github/
+    ├── dependabot.yml                    ← scheduled scans + auto PRs
+    └── workflows/
+        └── dependency-review.yml         ← runs on every PR
