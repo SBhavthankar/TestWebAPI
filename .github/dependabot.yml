@@ -12,11 +12,11 @@ jobs:
       - uses: actions/dependency-review-action@v4
         with:
           fail-on-severity: high
-```
+````
 
 This uses GitHub's built-in **Dependency Review Action** — free, zero secrets needed — and blocks any PR that introduces a NuGet package with a high or critical CVE. Place it at `.github/workflows/dependency-review.yml`.
 
----
+----
 
 ## Where to Put the Files
 ```
