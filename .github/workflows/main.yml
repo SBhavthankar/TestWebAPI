@@ -1,1 +1,29 @@
-# testing
+name: Dependabot PR Workflow
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+  contents: write
+
+jobs:
+  dependabot:
+    runs-on: ubuntu-latest
+    # Only run if the PR was opened by Dependabot
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    steps:
+      - name: Fetch Dependabot Metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2 # Helps categorize the update (e.g., patch vs major)
+
+      - name: Your Custom Step
+        run: echo "Processing Dependabot PR for ${{ steps.metadata.outputs.dependency-names }}"
+
+      # Optional: Auto-approve patch or minor updates
+      - name: Auto-approve
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        run: gh pr review --approve "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
