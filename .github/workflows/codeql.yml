@@ -2,9 +2,9 @@
 name: CodeQL
 on:
   push:
-    branches: [main, develop]
+    branches: [master]
   pull_request:
-    branches: [main, develop]
+    branches: [master]
   schedule:
     - cron: '0 2 * * 1'
 
@@ -20,3 +20,11 @@ jobs:
           languages: csharp
       - uses: github/codeql-action/autobuild@v3
       - uses: github/codeql-action/analyze@v3
+      - name: Job Summary
+        if: always()
+        run: |
+          echo "## CodeQL Analysis Results" >> $GITHUB_STEP_SUMMARY
+          echo "- **Repo:** ${{ github.repository }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Branch:** ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Language:** C#" >> $GITHUB_STEP_SUMMARY
+          echo "- **Status:** ${{ job.status }}" >> $GITHUB_STEP_SUMMARY

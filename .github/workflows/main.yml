@@ -27,3 +27,12 @@ jobs:
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GITHUB_TOKEN: ${{ secrets.TK_AllRepo_PRReadWrite }}
+      - name: Job Summary
+        if: always()
+        run: |
+          echo "## Dependabot PR Workflow Results" >> $GITHUB_STEP_SUMMARY
+          echo "- **Repo:** ${{ github.repository }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **PR:** ${{ github.event.pull_request.html_url }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Dependency:** ${{ steps.metadata.outputs.dependency-names }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Update Type:** ${{ steps.metadata.outputs.update-type }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Status:** ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
